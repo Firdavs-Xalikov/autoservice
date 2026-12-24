@@ -20,7 +20,12 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new AllExceptionsFilter());
   app.enableCors({
-    origin: (process.env.CORS_ORIGINS || 'http://localhost:5173').split(','),
+    origin: (origin, cb) => {
+      const allowed = (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',');
+      // Allow configured origins plus Vercel/Render preview & production domains
+      const ok = !origin || allowed.includes(origin) || /\.vercel\.app$/.test(origin) || /\.onrender\.com$/.test(origin);
+      cb(null, ok);
+    },
     credentials: true,
   });
 

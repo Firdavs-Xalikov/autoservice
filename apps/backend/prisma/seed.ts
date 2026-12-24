@@ -242,7 +242,7 @@ async function main() {
             createdAt: new Date(dayStart.getTime() + i * 3600_000),
           },
         });
-      }).catch(() => {});
+      }, { timeout: 120000 }).catch(() => {});
     }
   }
 
@@ -319,7 +319,7 @@ async function main() {
           data: { customerId: order.customerId, repairOrderId: order.id, description: `Repair ${order.number}`, amount: total, status: 'OPEN' },
         });
       }
-    });
+    }, { timeout: 120000 });
   }
 
   // ── Sample expenses ──────────────────────────────────────
