@@ -33,7 +33,7 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api/docs', app, document);
 
-  const port = parseInt(process.env.BACKEND_PORT || '3000', 10);
+  const port = parseInt(process.env.PORT || process.env.BACKEND_PORT || '3000', 10);
   await app.listen(port);
   logger.log(`API listening on http://localhost:${port}/api — docs at /api/docs`);
 }
