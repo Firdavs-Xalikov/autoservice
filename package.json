@@ -1,0 +1,24 @@
+{
+  "name": "auto-service-spare-parts",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Auto Service & Spare Parts Management System",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/backend & npm run dev -w apps/web",
+    "dev:backend": "npm run dev -w apps/backend",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/backend && npm run build -w apps/web",
+    "test": "npm run test -w apps/backend",
+    "lint": "npm run lint -w apps/backend && npm run lint -w apps/web",
+    "db:up": "docker compose up -d postgres redis",
+    "db:migrate": "npm run prisma:migrate -w apps/backend",
+    "db:seed": "npm run prisma:seed -w apps/backend",
+    "db:generate": "npm run prisma:generate -w apps/backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
