@@ -1,6 +1,9 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
-const api = axios.create({ baseURL: '/api', timeout: 30_000 });
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api` : '/api',
+  timeout: 30_000,
+});
 
 let accessToken: string | null = localStorage.getItem('accessToken');
 let refreshToken: string | null = localStorage.getItem('refreshToken');
@@ -24,7 +27,7 @@ api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 let refreshing: Promise<string> | null = null;
 
 async function doRefresh(): Promise<string> {
-  const res = await axios.post('/api/auth/refresh', { refreshToken });
+  const res = await axios.post(`${api.defaults.baseURL}/auth/refresh`, { refreshToken });
   setTokens(res.data.accessToken, res.data.refreshToken);
   return res.data.accessToken;
 }
