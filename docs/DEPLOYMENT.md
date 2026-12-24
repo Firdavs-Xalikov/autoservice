@@ -26,7 +26,7 @@ services:
     ports: ["80:80"]
 ```
 
-The web nginx config proxies `/api` → `http://backend:3000`.
+The web nginx config proxies `/api` → `$BACKEND_URL` (default `http://backend:3000`) and listens on `$PORT` (default 80).
 
 ## Option B — Platform deploys
 
