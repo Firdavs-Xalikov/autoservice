@@ -1,19 +1,19 @@
-# Backend production image
-FROM node:20-alpine AS deps
+# Backend production image (Debian-based — Prisma requires OpenSSL, not Alpine)
+FROM node:20 AS deps
 WORKDIR /app
 COPY package.json package-lock.json* ./
 COPY apps/backend/package.json apps/backend/
 COPY apps/web/package.json apps/web/
 RUN npm install
 
-FROM node:20-alpine AS build
+FROM node:20 AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 WORKDIR /app/apps/backend
 RUN npx prisma generate && npx nest build
 
-FROM node:20-alpine AS runner
+FROM node:20 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/node_modules ./node_modules
