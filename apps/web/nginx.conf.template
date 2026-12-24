@@ -1,0 +1,20 @@
+server {
+  listen ${PORT};
+  root /usr/share/nginx/html;
+  index index.html;
+
+  # Re-resolve the backend at runtime: its private IP changes on every redeploy,
+  # and nginx must still start while the backend is down.
+  resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+  set $backend "${BACKEND_URL}";
+
+  location /api {
+    proxy_pass $backend;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+  }
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}

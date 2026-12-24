@@ -11,5 +11,6 @@ RUN npm run build
 
 FROM nginx:alpine
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
-COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
+COPY apps/web/nginx.conf.template /etc/nginx/templates/default.conf.template
+ENV PORT=80 BACKEND_URL=http://backend:3000 NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 EXPOSE 80
