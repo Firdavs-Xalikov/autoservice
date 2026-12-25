@@ -67,7 +67,7 @@ function classify(name: string) {
   else if (n.includes('RULEVAYA') || n.includes('РУЛЕВАЯ')) { type = 'STEERING'; typeRu = 'Рулевая колонка'; typeUz = 'Rul ustuni'; }
 
   // Brand
-  const brand = n.startsWith('SRR') ? 'SRR' : n.startsWith('WIZZO') ? 'WIZO' : 'WIZZO';
+  const brand = n.startsWith('SRR') ? 'SRR' : 'WIZZO';
 
   // Article: last token that looks like an article code
   const tokens = name.trim().split(/\s+/);
