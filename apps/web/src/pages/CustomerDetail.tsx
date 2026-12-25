@@ -225,7 +225,7 @@ function VehicleForm({ customerId, onClose, onSaved }: any) {
         <div><Label>{t('customers.mileage')}</Label><Input type="number" value={form.mileage} onChange={(e) => set('mileage', e.target.value)} /></div>
         <div><Label>{t('customers.fuelType')}</Label>
           <Select value={form.fuelType} onChange={(e) => set('fuelType', e.target.value)}>
-            <option>Petrol</option><option>Diesel</option><option>Gas</option><option>Hybrid</option><option>Electric</option>
+            {['PETROL','DIESEL','GAS','HYBRID','ELECTRIC'].map((f) => <option key={f} value={f}>{t(`customers.fuelTypes.${f}`)}</option>)}
           </Select>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   LayoutDashboard, ShoppingCart, Package, Wrench, Users, Wallet,
-  UserCog, Settings, Menu, X, Sun, Moon, Bell, LogOut, Boxes, Receipt,
+  UserCog, Settings, Menu, X, Sun, Moon, Bell, LogOut, Boxes, Receipt, FileText,
 } from 'lucide-react';
 import { useAuth } from '@/store/auth';
 import { setLanguage } from '@/i18n';
@@ -16,6 +16,7 @@ const NAV = [
   { to: '/', icon: LayoutDashboard, key: 'dashboard', perm: 'dashboard.read' },
   { to: '/pos', icon: ShoppingCart, key: 'pos', perm: 'sales.create' },
   { to: '/sales', icon: Receipt, key: 'sales', perm: 'sales.read' },
+  { to: '/invoices', icon: FileText, key: 'invoices', perm: 'invoices.read' },
   { to: '/products', icon: Package, key: 'products', perm: 'products.read' },
   { to: '/inventory', icon: Boxes, key: 'inventory', perm: 'inventory.read' },
   { to: '/repairs', icon: Wrench, key: 'repairs', perm: 'repairs.read' },

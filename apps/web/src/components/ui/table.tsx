@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from './button';
+import { useTranslation } from 'react-i18next';
 
 export function DataTable({ columns, rows, loading, empty, pagination, onPage }: {
   columns: { key: string; label: string; className?: string; render?: (row: any) => React.ReactNode }[];
@@ -10,6 +11,7 @@ export function DataTable({ columns, rows, loading, empty, pagination, onPage }:
   pagination?: { page: number; pages: number; total: number };
   onPage?: (p: number) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="rounded-lg border bg-card">
       <div className="overflow-x-auto">
@@ -33,7 +35,7 @@ export function DataTable({ columns, rows, loading, empty, pagination, onPage }:
                 </tr>
               ))
             ) : rows.length === 0 ? (
-              <tr><td colSpan={columns.length} className="px-4 py-12 text-center text-muted-foreground">{empty ?? 'No data'}</td></tr>
+              <tr><td colSpan={columns.length} className="px-4 py-12 text-center text-muted-foreground">{empty ?? t('common.noData')}</td></tr>
             ) : (
               rows.map((row, i) => (
                 <tr key={row.id ?? i} className="border-b last:border-0 hover:bg-muted/30">
@@ -50,7 +52,7 @@ export function DataTable({ columns, rows, loading, empty, pagination, onPage }:
       </div>
       {pagination && pagination.pages > 1 && (
         <div className="flex items-center justify-between border-t px-4 py-3 text-sm text-muted-foreground">
-          <span>{pagination.total} results — page {pagination.page}/{pagination.pages}</span>
+          <span>{pagination.total} {t('common.results')} — {t('common.page')} {pagination.page}/{pagination.pages}</span>
           <div className="flex gap-1">
             <Button variant="outline" size="sm" disabled={pagination.page <= 1} onClick={() => onPage?.(pagination.page - 1)}>
               <ChevronLeft className="h-4 w-4" />

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from './button';
+import { useTranslation } from 'react-i18next';
 
 export function Dialog({ open, onClose, title, children, footer, wide }: {
   open: boolean; onClose: () => void; title: string;
@@ -26,11 +27,12 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, message, loadin
   open: boolean; onClose: () => void; onConfirm: () => void;
   title: string; message: string; loading?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <Dialog open={open} onClose={onClose} title={title} footer={
       <>
-        <Button variant="outline" onClick={onClose}>Cancel</Button>
-        <Button variant="destructive" onClick={onConfirm} disabled={loading}>Confirm</Button>
+        <Button variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
+        <Button variant="destructive" onClick={onConfirm} disabled={loading}>{t('common.confirm')}</Button>
       </>
     }>
       <p className="text-sm text-muted-foreground">{message}</p>

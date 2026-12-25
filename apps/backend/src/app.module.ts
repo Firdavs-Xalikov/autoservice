@@ -16,6 +16,7 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { TelegramModule } from './modules/telegram/telegram.module';
 import { SettingsModule } from './modules/settings/settings.module';
 import { AuditModule } from './modules/audit/audit.module';
+import { InvoicesModule } from './modules/invoices/invoices.module';
 import { AuthGuard } from './common/guards/auth.guard';
 
 @Module({
@@ -26,6 +27,7 @@ import { AuthGuard } from './common/guards/auth.guard';
     JwtModule.register({}),
     PrismaModule,
     AuditModule,
+    InvoicesModule,
     AuthModule,
     UsersModule,
     CustomersModule,

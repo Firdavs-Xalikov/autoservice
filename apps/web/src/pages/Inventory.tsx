@@ -140,7 +140,7 @@ function SupplierForm({ supplier, onClose, onSaved }: any) {
         <div className="col-span-2"><Label>{t('common.name')} *</Label><Input value={form.name} onChange={(e) => set('name', e.target.value)} /></div>
         <div><Label>{t('common.phone')}</Label><Input value={form.phone} onChange={(e) => set('phone', e.target.value)} /></div>
         <div><Label>{t('common.email')}</Label><Input value={form.email} onChange={(e) => set('email', e.target.value)} /></div>
-        <div className="col-span-2"><Label>Address</Label><Input value={form.address} onChange={(e) => set('address', e.target.value)} /></div>
+        <div className="col-span-2"><Label>{t('common.address')}</Label><Input value={form.address} onChange={(e) => set('address', e.target.value)} /></div>
         <div className="col-span-2"><Label>{t('common.notes')}</Label><Input value={form.notes} onChange={(e) => set('notes', e.target.value)} /></div>
       </div>
     </Dialog>

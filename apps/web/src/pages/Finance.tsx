@@ -74,9 +74,9 @@ function FinancialReport() {
       <div className="flex flex-wrap items-end gap-2">
         <div><Label>{t('common.from')}</Label><Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-40" /></div>
         <div><Label>{t('common.to')}</Label><Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="w-40" /></div>
-        <div><Label>Group by</Label>
+        <div><Label>{t('common.groupBy')}</Label>
           <Select value={groupBy} onChange={(e) => setGroupBy(e.target.value)} className="w-28">
-            <option value="day">Day</option><option value="month">Month</option>
+            <option value="day">{t('common.day')}</option><option value="month">{t('common.month')}</option>
           </Select>
         </div>
         {hasPermission('reports.export') && (
@@ -125,7 +125,7 @@ function FinancialReport() {
             <Card><CardHeader><CardTitle className="text-sm">{t('finance.expenseCategory')}</CardTitle></CardHeader>
               <CardContent className="space-y-1 text-sm">
                 {r.expenses.byType.map((e: any) => (
-                  <div key={e.type} className="flex justify-between"><span>{e.type}</span><span>{formatCurrency(e.amount)}</span></div>
+                  <div key={e.type} className="flex justify-between"><span>{t(`finance.expenseTypes.${e.type}`)}</span><span>{formatCurrency(e.amount)}</span></div>
                 ))}
                 <div className="flex justify-between border-t pt-1 font-bold"><span>{t('common.total')}</span><span>{formatCurrency(r.expenses.total)}</span></div>
               </CardContent>
@@ -175,12 +175,12 @@ function Expenses() {
           <Input type="date" value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} className="w-40" />
           <Select value={type} onChange={(e) => { setType(e.target.value); setPage(1); }} className="w-44">
             <option value="">{t('common.all')}</option>
-            {EXPENSE_TYPES.map((x) => <option key={x} value={x}>{x}</option>)}
+            {EXPENSE_TYPES.map((x) => <option key={x} value={x}>{t(`finance.expenseTypes.${x}`)}</option>)}
           </Select>
         </div>
         {hasPermission('finance.write') && <Button onClick={() => setShowForm(true)}>+ {t('finance.addExpense')}</Button>}
       </div>
-      {q.data && <p className="text-sm text-muted-foreground">Total: <b>{formatCurrency(q.data.totalAmount)}</b></p>}
+      {q.data && <p className="text-sm text-muted-foreground">{t('common.total')}: <b>{formatCurrency(q.data.totalAmount)}</b></p>}
       <DataTable
         loading={q.isLoading}
         rows={q.data?.items ?? []}
@@ -190,7 +190,7 @@ function Expenses() {
           { key: 'expenseDate', label: t('finance.expenseDate'), render: (r) => formatDate(r.expenseDate) },
           { key: 'description', label: t('finance.description') },
           { key: 'category', label: t('finance.expenseCategory'), render: (r) => r.category?.name ?? '—' },
-          { key: 'type', label: t('common.status'), render: (r) => <Badge variant="secondary">{r.type}</Badge> },
+          { key: 'type', label: t('common.status'), render: (r) => <Badge variant="secondary">{t(`finance.expenseTypes.${r.type}`)}</Badge> },
           { key: 'amount', label: t('common.amount'), render: (r) => formatCurrency(r.amount) },
           { key: 'actions', label: '', render: (r) => hasPermission('finance.write') ? <Button variant="ghost" size="sm" onClick={() => del.mutate(r.id)}>{t('common.delete')}</Button> : null },
         ]}
@@ -216,9 +216,9 @@ function ExpenseForm({ categories, onClose, onSaved }: any) {
       <div className="grid grid-cols-2 gap-4">
         <div><Label>{t('common.amount')} (UZS) *</Label><Input type="number" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} /></div>
         <div><Label>{t('finance.expenseDate')}</Label><Input type="date" value={form.expenseDate} onChange={(e) => setForm({ ...form, expenseDate: e.target.value })} /></div>
-        <div><Label>Type</Label>
+        <div><Label>{t('common.type')}</Label>
           <Select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
-            {EXPENSE_TYPES.map((x) => <option key={x} value={x}>{x}</option>)}
+            {EXPENSE_TYPES.map((x) => <option key={x} value={x}>{t(`finance.expenseTypes.${x}`)}</option>)}
           </Select>
         </div>
         <div><Label>{t('finance.expenseCategory')}</Label>
@@ -342,7 +342,7 @@ function SalaryForm({ onClose, onSaved }: any) {
           </Select>
         </div>
         <div><Label>{t('finance.salaryMonth')}</Label><Input type="number" min={1} max={12} value={form.month} onChange={(e) => setForm({ ...form, month: +e.target.value })} /></div>
-        <div><Label>Year</Label><Input type="number" value={form.year} onChange={(e) => setForm({ ...form, year: +e.target.value })} /></div>
+        <div><Label>{t('common.year')}</Label><Input type="number" value={form.year} onChange={(e) => setForm({ ...form, year: +e.target.value })} /></div>
         <div><Label>{t('common.amount')} (UZS)</Label><Input type="number" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} /></div>
         <div><Label>{t('finance.bonus')}</Label><Input type="number" value={form.bonus} onChange={(e) => setForm({ ...form, bonus: e.target.value })} /></div>
       </div>

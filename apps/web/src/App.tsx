@@ -16,6 +16,9 @@ import Finance from '@/pages/Finance';
 import Employees from '@/pages/Employees';
 import Settings from '@/pages/Settings';
 import Notifications from '@/pages/Notifications';
+import Invoices from '@/pages/Invoices';
+import InvoiceForm from '@/pages/InvoiceForm';
+import InvoiceDetail from '@/pages/InvoiceDetail';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const queryClient = new QueryClient({
@@ -49,6 +52,10 @@ export default function App() {
               <Route path="/finance" element={<Finance />} />
               <Route path="/employees" element={<Employees />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/invoices" element={<Invoices />} />
+              <Route path="/invoices/new" element={<InvoiceForm />} />
+              <Route path="/invoices/:id" element={<InvoiceDetail />} />
+              <Route path="/invoices/:id/edit" element={<InvoiceForm />} />
               <Route path="/notifications" element={<Notifications />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
